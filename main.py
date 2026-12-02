@@ -1,25 +1,27 @@
-"""The Houseplant's Complaint, One Line.
+"""A houseplant files its complaint in a single deadpan line.
 
-Writes the plant's single text message to entry.txt in the directory
-named by MAKEFUN_OUTPUT_DIR (the grader's /output). Pure stdlib, no
-network, no absolute paths.
+The plant watched the whole household get watered except itself:
+the kettle, the shower, the dog's bowl. Seven days on, all that is
+left of its leaves is a rumour. Pure standard library, no network,
+no fixed paths — the output folder comes from the environment.
 """
 
 import os
+from pathlib import Path
 
-# Hinge: water went everywhere in the house this week except into the pot.
-LINE = (
+COMPLAINT = (
     "You filled the kettle, ran the shower, watered the dog's bowl. "
     "Day seven, my leaves are just a rumour."
 )
 
+# Output contract: exactly one line, 102 characters, 19 words.
 
-def main():
-    out_dir = os.environ["MAKEFUN_OUTPUT_DIR"]
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(LINE)
+
+def main() -> None:
+    out_dir = Path(os.environ["MAKEFUN_OUTPUT_DIR"])
+    out_dir.mkdir(parents=True, exist_ok=True)
+    target = out_dir / "entry.txt"
+    target.write_text(COMPLAINT + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
